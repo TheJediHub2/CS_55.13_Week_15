@@ -1,11 +1,17 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonFab, IonFabButton, IonIcon } from '@ionic/react';
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonFab, IonFabButton, IonIcon, IonGrid, IonRow, IonCol } from '@ionic/react';
 
 import { camera } from 'ionicons/icons';
 
-// import ExploreContainer from '../components/ExploreContainer';
+import { usePhotoGallery } from '../hooks/usePhotoGallery';
 import './Tab2.css';
 
+
+
+// import ExploreContainer from '../components/ExploreContainer';
+
 const Tab2: React.FC = () => {
+  const { photos, addNewToGallery } = usePhotoGallery();
+
   return (
     <IonPage>
       <IonHeader>
@@ -20,8 +26,18 @@ const Tab2: React.FC = () => {
           </IonToolbar>
         </IonHeader>
 
+        <IonGrid>
+          <IonRow>
+            {photos.map((Photo, index) => (
+              <IonCol size="6" key={index}>
+                <img src={photos.webviewPath} alt={'Photo ${index + 1}'} loading="lazy" />
+              </IonCol>
+            ))}
+          </IonRow>
+        </IonGrid>
+
         <IonFab vertical="bottom" horizontal="center" slot="fixed">
-          <IonFabButton>
+          <IonFabButton onClick={() => addNewToGallery()}>
             <IonIcon icon={camera}></IonIcon>
           </IonFabButton>
         </IonFab>
