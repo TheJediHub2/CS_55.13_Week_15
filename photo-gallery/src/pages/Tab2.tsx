@@ -1,13 +1,20 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonFab, IonFabButton, IonIcon, IonGrid, IonRow, IonCol } from '@ionic/react';
-
+import {
+  IonContent,
+  IonHeader,
+  IonPage,
+  IonTitle,
+  IonToolbar,
+  IonFab,
+  IonFabButton,
+  IonIcon,
+  IonGrid,
+  IonRow,
+  IonCol,
+} from '@ionic/react';
 import { camera } from 'ionicons/icons';
 
 import { usePhotoGallery } from '../hooks/usePhotoGallery';
 import './Tab2.css';
-
-
-
-// import ExploreContainer from '../components/ExploreContainer';
 
 const Tab2: React.FC = () => {
   const { photos, addNewToGallery } = usePhotoGallery();
@@ -28,9 +35,9 @@ const Tab2: React.FC = () => {
 
         <IonGrid>
           <IonRow>
-            {photos.map((Photo, index) => (
+            {photos.map((photo, index) => (
               <IonCol size="6" key={index}>
-                <img src={photos.webviewPath} alt={'Photo ${index + 1}'} loading="lazy" />
+                <img src={photo.webviewPath} alt={`Photo ${index + 1}`} loading="lazy" />
               </IonCol>
             ))}
           </IonRow>
@@ -41,8 +48,6 @@ const Tab2: React.FC = () => {
             <IonIcon icon={camera}></IonIcon>
           </IonFabButton>
         </IonFab>
-
-        {/* <ExploreContainer name="Tab 2 page" /> */}
       </IonContent>
     </IonPage>
   );
